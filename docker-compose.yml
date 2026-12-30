@@ -1,0 +1,21 @@
+services:
+  documind:
+    build: .
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET to 32 or more random characters}
+      # Ollama runs on your own machine, outside Docker.
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-http://host.docker.internal:11434/v1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-ollama}
+      CHAT_MODEL: ${CHAT_MODEL:-gemma4:e2b}
+      EMBED_MODEL: ${EMBED_MODEL:-nomic-embed-text}
+      REASONING_EFFORT: ${REASONING_EFFORT-none}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:8030:8030"]
+    volumes: [data:/data]
+    healthcheck:
+      test: python -c "import urllib.request as u; u.urlopen('http://localhost:8030/healthz', timeout=3)"
+      interval: 3s
+      retries: 20
+
+volumes:
+  data:

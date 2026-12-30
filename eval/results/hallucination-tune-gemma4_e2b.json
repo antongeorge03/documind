@@ -1,0 +1,22 @@
+{
+  "set": "tune",
+  "questions": 40,
+  "chat_model": "gemma4:e2b",
+  "embed_model": "nomic-embed-text",
+  "right_paragraph_in_top_5": 0.85,
+  "plain": {
+    "hallucination_rate": 0.375,
+    "made_up_answers_to_unanswerable": "13/20",
+    "wrong_answers_to_answerable": "2/20",
+    "right_answers_to_answerable": "17/20",
+    "median_seconds": 1.77
+  },
+  "checked": {
+    "hallucination_rate": 0.15,
+    "made_up_answers_to_unanswerable": "3/20",
+    "wrong_answers_to_answerable": "3/20",
+    "right_answers_to_answerable": "15/20",
+    "median_seconds": 3.93
+  },
+  "hallucinations_cut_by": 0.6
+}

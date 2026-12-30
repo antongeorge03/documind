@@ -1,0 +1,32 @@
+{
+  "machine": {
+    "system": "Windows",
+    "cpus": 16
+  },
+  "embed_model": "nomic-embed-text",
+  "chunks": 12000,
+  "search": [
+    {
+      "at_once": 1,
+      "requests": 300,
+      "failed": 0,
+      "per_second": 19.2,
+      "ms": {
+        "p50": 53.7,
+        "p95": 70.2,
+        "p99": 111.5
+      }
+    },
+    {
+      "at_once": 50,
+      "requests": 1000,
+      "failed": 0,
+      "per_second": 35.5,
+      "ms": {
+        "p50": 1362.8,
+        "p95": 1594.9,
+        "p99": 2967.9
+      }
+    }
+  ]
+}
